@@ -74,6 +74,12 @@ These files are drop-in replacements for the equivalently named files added by [
 
 vLLM v0.17.1 (and earlier) did not include `12.1f` in `SCALED_MM_ARCHS`, so no `sm_121f` cubins were compiled. CUDA fell back to PTX JIT from `sm_120f`, which was compiled with `__CUDA_ARCH__ = 1200` — the `enable_sm120_only` guard passed. Adding `12.1f` (needed for NVFP4) triggers the bug.
 
+## Credits
+
+The broader GB10 / SM12.1 bring-up work that makes these patches useful — including the SM12.1 CUDA kernel sources, cmake fixes, dispatcher patches, FlashInfer fixes, and NVFP4 E2M1 emulation — was done by **[Avarok Cybersecurity](https://github.com/Avarok-Cybersecurity/dgx-vllm)** and **[eugr](https://github.com/eugr/spark-vllm-docker)**. Without that foundation, there would be nothing to run these fixes on top of.
+
+This repo contributes only the `enable_sm120_only` → `enable_sm120_family` fix and the associated dispatch routing corrections, which were the remaining blocker for native FP8 CUTLASS on SM12.1.
+
 ## Verified on
 
 - **Hardware**: NVIDIA GB10, SM12.1 (DGX Spark)
